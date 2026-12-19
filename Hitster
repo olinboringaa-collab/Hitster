@@ -1,0 +1,73 @@
+index.html
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitster Kerst</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101010;
+  color: #f5d477;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px 18px;
+}
+h1 { font-size: 38px; letter-spacing: 5px; }
+.subtitle { color: #c8b77c; }
+.panel {
+  max-width: 430px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #c9a84c;
+  border-radius: 18px;
+  background: #1b1b1b;
+}
+button {
+  background: #d6b65b;
+  color: #151515;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 22px;
+  font-size: 17px;
+  font-weight: bold;
+  margin: 8px;
+}
+button:active { transform: scale(.97); }
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #c9a84c;
+  background: #101010;
+  color: white;
+  font-size: 16px;
+}
+#status { color: #eee; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>HITSTER</h1>
+<p class="subtitle">KERST EDITION · DJ MODE</p>
+
+<div class="panel">
+  <h2>🎵 DJ BEDIENING</h2>
+  <p>Onze eigen Hitster-avond begint hier.</p>
+  <input id="card" placeholder="Kaartnummer (bijv. 001)">
+  <button onclick="testCard()">Test kaart</button>
+  <p id="status">Klaar voor de eerste kaart!</p>
+</div>
+
+<script>
+function testCard() {
+  const card = document.getElementById("card").value;
+  document.getElementById("status").textContent =
+    card ? "Kaart " + card + " geselecteerd!" :
+    "Vul eerst een kaartnummer in.";
+}
+</script>
+</body>
+</html>
