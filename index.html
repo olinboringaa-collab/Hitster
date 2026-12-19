@@ -147,6 +147,8 @@ async function handleCallback() {
 }
 
 async function playTest() {
+  
+async function playTest() {
   const token = sessionStorage.getItem("spotifyToken");
   const uri = document.getElementById("track").value.trim();
   const start = Number(document.getElementById("start").value);
@@ -167,40 +169,53 @@ async function playTest() {
   }
 
   clearTimeout(pauseTimer);
-  document.getElementById("status").textContent = "Nummer wordt gestart...";
+
+  const headers = {
+    "Authorization": "Bearer " + token,
+    "Content-Type": "application/json"
+  };
 
   try {
-    const response = await fetch(
+    document.getElementById("status").textContent =
+      "Nummer wordt gestart...";
+
+    const playResponse = await fetch(
       "https://api.spotify.com/v1/me/player/play",
       {
         method: "PUT",
-        headers: {
-          "Authorization": "Bearer " + token,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          uris: [uri],
-          position_ms: Math.round(start * 1000)
-        })
+        headers,
+        body: JSON.stringify({ uris: [uri] })
       }
     );
 
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      throw new Error(
-        error.error?.message || "Spotify-fout: " + response.status
-      );
+    if (!playResponse.ok) {
+      throw new Error("Spotify kon het nummer niet starten.");
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 1200));
+
+    const seekResponse = await fetch(
+      "https://api.spotify.com/v1/me/player/seek?position_ms=" +
+      Math.round(start * 1000),
+      {
+        method: "PUT",
+        headers
+      }
+    );
+
+    if (!seekResponse.ok) {
+      throw new Error("Spotify kon niet naar de startpositie springen.");
     }
 
     document.getElementById("status").textContent =
-      "Nummer speelt! Automatische pauze over 20 seconden.";
+      "Nummer gestart vanaf seconde " + start +
+      ". Pauze over 20 seconden.";
 
     pauseTimer = setTimeout(pauseTrack, 20000);
 
   } catch (error) {
     document.getElementById("status").textContent =
-      "Afspelen mislukt: " + error.message +
-      ". Controleer of Spotify actief is op een apparaat.";
+      "Fout: " + error.message;
   }
 }
 
